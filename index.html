@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chromium Browser</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="https://pplx-res.cloudinary.com/image/upload/v1755329961/pplx_project_search_images/b5f1dda03f566469c97d7e63b9d4380dc144291b.png" type="image/png">
+</head>
+<body>
+    <div class="browser-container">
+        <!-- Browser Header -->
+        <header class="browser-header">
+            <!-- Tab Bar -->
+            <div class="tab-bar">
+                <div class="tabs-container" id="tabsContainer">
+                    <div class="tab active" data-tab-id="tab-1">
+                        <div class="tab-icon">
+                            <img src="https://pplx-res.cloudinary.com/image/upload/v1755329961/pplx_project_search_images/b5f1dda03f566469c97d7e63b9d4380dc144291b.png" alt="Chromium" width="16" height="16">
+                        </div>
+                        <div class="tab-title">New Tab</div>
+                        <button class="tab-close" aria-label="Close tab">×</button>
+                    </div>
+                </div>
+                <button class="new-tab-btn" id="newTabBtn" aria-label="New tab">+</button>
+            </div>
+
+            <!-- Navigation Bar -->
+            <div class="nav-bar">
+                <div class="nav-controls">
+                    <button class="nav-btn" id="backBtn" aria-label="Back" disabled>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="15,18 9,12 15,6"></polyline>
+                        </svg>
+                    </button>
+                    <button class="nav-btn" id="forwardBtn" aria-label="Forward" disabled>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9,18 15,12 9,6"></polyline>
+                        </svg>
+                    </button>
+                    <button class="nav-btn" id="refreshBtn" aria-label="Refresh">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23,4 23,10 17,10"></polyline>
+                            <path d="M20.49,15a9,9,0,1,1-2.12-9.36L23,10"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="address-bar-container">
+                    <div class="address-bar">
+                        <div class="security-indicator" id="securityIndicator">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <circle cx="12" cy="16" r="1"></circle>
+                                <path d="M7,11V7a5,5,0,0,1,10,0v4"></path>
+                            </svg>
+                        </div>
+                        <input type="text" class="omnibox" id="omnibox" placeholder="Search Google or type a URL" autocomplete="off">
+                        <button class="voice-search-btn" id="voiceSearchBtn" aria-label="Voice search">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12,1a3,3,0,0,0-3,3V12a3,3,0,0,0,6,0V4A3,3,0,0,0,12,1Z"></path>
+                                <path d="M19,10v2a7,7,0,0,1-14,0V10"></path>
+                                <line x1="12" y1="19" x2="12" y2="23"></line>
+                                <line x1="8" y1="23" x2="16" y2="23"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="suggestions-dropdown" id="suggestionsDropdown"></div>
+                </div>
+
+                <div class="browser-menu">
+                    <button class="menu-btn" id="bookmarkBtn" aria-label="Bookmark this page">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19,21l-7-5-7,5V5a2,2,0,0,1,2-2H17a2,2,0,0,1,2,2Z"></path>
+                        </svg>
+                    </button>
+                    <button class="menu-btn" id="menuBtn" aria-label="Customize and control">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="1"></circle>
+                            <circle cx="12" cy="5" r="1"></circle>
+                            <circle cx="12" cy="19" r="1"></circle>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="browser-content">
+            <div class="content-container" id="contentContainer">
+                <div class="tab-content active" data-tab-id="tab-1">
+                    <div class="start-page" id="startPage">
+                        <div class="start-page-header">
+                            <img src="https://pplx-res.cloudinary.com/image/upload/v1755329961/pplx_project_search_images/b5f1dda03f566469c97d7e63b9d4380dc144291b.png" alt="Chromium" class="start-logo">
+                            <h1>Welcome to Chromium Browser</h1>
+                        </div>
+                        
+                        <div class="search-section">
+                            <div class="search-container">
+                                <input type="text" class="start-search" id="startSearch" placeholder="Search the web">
+                                <button class="search-btn" id="startSearchBtn">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="11" cy="11" r="8"></circle>
+                                        <path d="m21 21-4.35-4.35"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="quick-links">
+                            <h2>Quick Links</h2>
+                            <div class="bookmarks-grid" id="bookmarksGrid">
+                                <!-- Bookmarks will be populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <div class="recently-visited">
+                            <h2>Recently Visited</h2>
+                            <div class="history-list" id="historyList">
+                                <!-- History will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <iframe class="content-frame hidden" id="contentFrame-tab-1" sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal hidden" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button class="modal-close" id="closeSettingsBtn">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-section">
+                    <h3>Appearance</h3>
+                    <div class="setting-item">
+                        <label for="themeSelect">Theme</label>
+                        <select id="themeSelect" class="form-control">
+                            <option value="auto">System default</option>
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="settings-section">
+                    <h3>Search Engine</h3>
+                    <div class="setting-item">
+                        <label for="searchEngineSelect">Default search engine</label>
+                        <select id="searchEngineSelect" class="form-control">
+                            <option value="google">Google</option>
+                            <option value="bing">Bing</option>
+                            <option value="duckduckgo">DuckDuckGo</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Homepage</h3>
+                    <div class="setting-item">
+                        <label for="homepageInput">Homepage URL</label>
+                        <input type="url" id="homepageInput" class="form-control" placeholder="https://www.google.com">
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Browser Info</h3>
+                    <div class="browser-info">
+                        <p><strong>Browser:</strong> Chromium Browser v1.0.0</p>
+                        <p><strong>Engine:</strong> Blink</p>
+                        <p><strong>User Agent:</strong> Custom Chromium-based Browser</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bookmarks Manager Modal -->
+    <div class="modal hidden" id="bookmarksModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Bookmark Manager</h2>
+                <button class="modal-close" id="closeBookmarksBtn">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="bookmark-manager">
+                    <div class="bookmark-actions">
+                        <button class="btn btn--primary" id="addBookmarkBtn">Add Bookmark</button>
+                        <button class="btn btn--secondary" id="clearBookmarksBtn">Clear All</button>
+                    </div>
+                    <div class="bookmarks-list" id="bookmarksList">
+                        <!-- Bookmarks will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div class="loading-bar" id="loadingBar">
+        <div class="loading-progress"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
